@@ -1,0 +1,28 @@
+# VoiceToAction core deps
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+python-dotenv>=1.0
+requests>=2.31
+
+# OpenVLA / transformers stack(此前已修复的版本组合)
+torch==2.2.0
+torchvision==0.17.0
+torchaudio==2.2.0
+transformers==4.40.1
+tokenizers>=0.19,<0.20
+timm==0.9.10
+accelerate>=0.27.2
+huggingface_hub>=0.20
+
+# PyBullet 仿真层(Phase 2 引入)
+pybullet==3.2.6
+numpy>=1.24
+opencv-python-headless==4.10.*
+imageio>=2.34
+
+# 可选:OpenVLA INT4 降级(GPU 显存不足时启用 VLA_4BIT=1)
+bitsandbytes>=0.43
+
+# HF 国内镜像加速大模型下载(可选)
+hf_transfer>=0.1.6

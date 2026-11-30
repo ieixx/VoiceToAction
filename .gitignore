@@ -1,0 +1,23 @@
+# 密钥与本地配置（绝不提交）
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 模型与大文件
+*.pt
+*.pth
+*.safetensors
+*.bin
+
+# IDE / 系统
+.idea/
+.vscode/
+.DS_Store

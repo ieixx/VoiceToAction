@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VoiceToAction 网页演示</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header class="brand-bar">
+        <div class="brand-title">VoiceToAction · Embodied Demo</div>
+        <div class="brand-status"><span class="dot"></span> Live Session</div>
+      </header>
+
+      <section class="scene-section">
+        <header class="panel-header">
+          <h1>3D 机器人视角演示</h1>
+          <div class="scene-meta">
+            <span id="sessionStatus" class="badge">idle</span>
+            <span id="currentStep" class="badge ghost">step: -</span>
+            <button id="viewModeBtn" class="view-mode-btn" type="button" aria-label="切换等距/平面视角">等距视角</button>
+          </div>
+        </header>
+
+        <div id="sceneStatusBar" class="scene-status-bar idle">系统空闲</div>
+
+        <div id="scene" class="scene" aria-label="仿真场景">
+          <div id="threeSceneHost" class="three-scene-host" aria-label="3D 机器人视角"></div>
+          <div id="sceneHud" class="scene-hud" aria-live="polite"></div>
+          <aside id="vlaPip" class="vla-pip" aria-label="VLA 画中画">
+            <header>
+              <span>VLA PIP</span>
+              <span id="vlaStepTick" class="vla-step-tick">t=-</span>
+            </header>
+            <canvas id="vlaPipCanvas" width="224" height="224" aria-label="VLA 输入图像"></canvas>
+            <div id="vlaActionText" class="vla-action-text">等待 VLA 启动…</div>
+          </aside>
+          <aside id="pendingStack" class="pending-stack" aria-label="待执行动作栈">
+            <header>
+              <span>Action Stack</span>
+              <span class="stack-count">0</span>
+            </header>
+            <ol class="stack-list"></ol>
+          </aside>
+          <div id="miniMap" class="mini-map" aria-label="平面小地图">
+            <div id="sceneInner" class="scene-inner">
+              <svg id="sceneSvg" class="scene-svg" aria-hidden="true"></svg>
+              <div id="worldLayer" class="world-layer"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="resultOverlay" class="result-overlay" role="dialog" aria-modal="true" aria-label="任务结算">
+          <div class="result-card">
+            <div id="resultTitle" class="result-title">任务完成</div>
+            <div id="resultSummary" class="result-summary">-</div>
+            <div class="result-actions">
+              <button id="retryBtn" type="button" aria-label="再次运行">再试一次</button>
+              <button id="focusGoalBtn" type="button" aria-label="聚焦输入框">换个指令</button>
+              <button id="closeResultBtn" type="button" aria-label="关闭结算面板">关闭</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="terminal-panel">
+        <div class="panel-header">
+          <h2>任务时间线</h2>
+        </div>
+
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section class="log-panel">
+        <div class="panel-header">
+          <h2>技术日志</h2>
+          <button id="clearLogBtn" type="button" aria-label="清空技术日志">清空日志</button>
+        </div>
+        <pre id="techLog" class="terminal"></pre>
+      </section>
+
+      <section class="control-panel">
+        <div class="panel-header">
+          <h2>对话与控制</h2>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-col">
+            <label class="field">
+              <span>任务指令</span>
+              <textarea id="goalInput" rows="3" aria-label="任务指令输入框">去卧室的茶几上把我手机拿过来</textarea>
+            </label>
+            <div class="examples">
+              <div class="examples-title">示例命令</div>
+              <div id="examplesList" class="chip-list"></div>
+            </div>
+          </div>
+
+          <div class="control-col">
+            <label class="field">
+              <span>运行模式</span>
+              <select id="modeSelect" aria-label="运行模式选择">
+                <option value="mock_only">mock_only（本地仿真）</option>
+                <option value="llm_mock">llm_mock（LLM + mock）</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>最大迭代</span>
+              <input id="maxIterationsInput" type="number" value="12" min="1" max="50" aria-label="最大迭代次数" />
+            </label>
+
+            <label class="field">
+              <span>演示速度</span>
+              <select id="playbackSpeedSelect" aria-label="演示速度选择">
+                <option value="1">标准（1x）</option>
+                <option value="0.7" selected>慢速（0.7x）</option>
+                <option value="0.45">很慢（0.45x）</option>
+              </select>
+            </label>
+
+            <div class="button-row">
+              <button id="runBtn" class="btn-primary" type="button" aria-label="开始演示">开始演示</button>
+              <button id="cancelBtn" type="button" disabled aria-label="停止演示">停止</button>
+              <button id="resetBtn" type="button" aria-label="重置页面">重置</button>
+            </div>
+            <div class="button-row single">
+              <button id="clearMemoryBtn" type="button" aria-label="清空世界记忆">清空世界记忆</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

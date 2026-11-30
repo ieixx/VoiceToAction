@@ -1,0 +1,550 @@
+{
+  "meta": {
+    "version": "v2",
+    "description": "VoiceToAction demo world config"
+  },
+  "rooms": [
+    {
+      "id": "bedroom",
+      "name": "卧室",
+      "position2d": {
+        "x": 60,
+        "y": 80,
+        "w": 420,
+        "h": 260
+      },
+      "position3d": {
+        "x": -2.0,
+        "y": 0.0,
+        "z": 1.5
+      },
+      "color_hint": "cool_blue"
+    },
+    {
+      "id": "living_room",
+      "name": "客厅",
+      "position2d": {
+        "x": 520,
+        "y": 80,
+        "w": 420,
+        "h": 260
+      },
+      "position3d": {
+        "x": 2.0,
+        "y": 0.0,
+        "z": 1.5
+      },
+      "color_hint": "indigo"
+    }
+  ],
+  "doors": [
+    {
+      "id": "bedroom_living_door",
+      "name": "卧室-客厅门",
+      "rooms": ["卧室", "客厅"],
+      "width": 96,
+      "openings": [
+        { "room": "卧室", "wall": "right", "offset": 0.58 },
+        { "room": "客厅", "wall": "left", "offset": 0.58 }
+      ]
+    },
+    {
+      "id": "bedroom_hall_door",
+      "name": "卧室出口",
+      "rooms": ["卧室", "公共区"],
+      "width": 88,
+      "openings": [
+        { "room": "卧室", "wall": "bottom", "offset": 0.9 }
+      ]
+    },
+    {
+      "id": "living_hall_door",
+      "name": "客厅出口",
+      "rooms": ["客厅", "公共区"],
+      "width": 88,
+      "openings": [
+        { "room": "客厅", "wall": "bottom", "offset": 0.1 }
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "tea_table",
+      "name": "茶几",
+      "room": "客厅",
+      "position2d": {
+        "x": 650,
+        "y": 235
+      },
+      "position3d": {
+        "x": 1.45,
+        "y": 0.0,
+        "z": 1.9
+      },
+      "assetId": "table_basic",
+      "icon": "table",
+      "color_hint": "steel"
+    },
+    {
+      "id": "bed",
+      "name": "床",
+      "room": "卧室",
+      "position2d": {
+        "x": 145,
+        "y": 145
+      },
+      "position3d": {
+        "x": -3.2,
+        "y": 0.0,
+        "z": 0.85
+      },
+      "assetId": "bed_basic",
+      "icon": "bed",
+      "color_hint": "cool_blue"
+    },
+    {
+      "id": "nightstand",
+      "name": "床头柜",
+      "room": "卧室",
+      "position2d": {
+        "x": 245,
+        "y": 140
+      },
+      "position3d": {
+        "x": -2.4,
+        "y": 0.0,
+        "z": 0.8
+      },
+      "assetId": "table_basic",
+      "icon": "table",
+      "color_hint": "wood"
+    },
+    {
+      "id": "wardrobe",
+      "name": "衣柜",
+      "room": "卧室",
+      "position2d": {
+        "x": 350,
+        "y": 115
+      },
+      "position3d": {
+        "x": -1.4,
+        "y": 0.0,
+        "z": 0.55
+      },
+      "assetId": "shelf_basic",
+      "icon": "shelf",
+      "color_hint": "stone"
+    },
+    {
+      "id": "study_desk",
+      "name": "书桌",
+      "room": "卧室",
+      "position2d": {
+        "x": 270,
+        "y": 285
+      },
+      "position3d": {
+        "x": -2.0,
+        "y": 0.0,
+        "z": 2.35
+      },
+      "assetId": "desk_basic",
+      "icon": "desk",
+      "color_hint": "wood"
+    },
+    {
+      "id": "desk",
+      "name": "桌子",
+      "room": "客厅",
+      "position2d": {
+        "x": 760,
+        "y": 300
+      },
+      "position3d": {
+        "x": 2.8,
+        "y": 0.0,
+        "z": 2.6
+      },
+      "assetId": "table_basic",
+      "icon": "desk",
+      "color_hint": "stone"
+    },
+    {
+      "id": "sofa",
+      "name": "沙发",
+      "room": "客厅",
+      "position2d": {
+        "x": 720,
+        "y": 120
+      },
+      "position3d": {
+        "x": 2.4,
+        "y": 0.0,
+        "z": 0.5
+      },
+      "assetId": "sofa_basic",
+      "icon": "sofa",
+      "color_hint": "indigo"
+    },
+    {
+      "id": "tv_console",
+      "name": "电视柜",
+      "room": "客厅",
+      "position2d": {
+        "x": 880,
+        "y": 210
+      },
+      "position3d": {
+        "x": 3.75,
+        "y": 0.0,
+        "z": 1.65
+      },
+      "assetId": "shelf_basic",
+      "icon": "shelf",
+      "color_hint": "steel"
+    },
+    {
+      "id": "bookshelf",
+      "name": "书架",
+      "room": "客厅",
+      "position2d": {
+        "x": 890,
+        "y": 135
+      },
+      "position3d": {
+        "x": 3.8,
+        "y": 0.0,
+        "z": 0.8
+      },
+      "assetId": "shelf_basic",
+      "icon": "shelf",
+      "color_hint": "wood"
+    },
+    {
+      "id": "side_table",
+      "name": "边几",
+      "room": "客厅",
+      "position2d": {
+        "x": 835,
+        "y": 120
+      },
+      "position3d": {
+        "x": 3.3,
+        "y": 0.0,
+        "z": 0.5
+      },
+      "assetId": "table_basic",
+      "icon": "table",
+      "color_hint": "wood"
+    }
+  ],
+  "objects": [
+    {
+      "id": "phone",
+      "name": "手机",
+      "candidate_landmarks": [
+        "床头柜",
+        "书桌"
+      ],
+      "landmark": "床头柜",
+      "position2d": {
+        "x": 220,
+        "y": 105
+      },
+      "position3d": {
+        "x": -2.65,
+        "y": 0.75,
+        "z": 0.45
+      },
+      "assetId": "phone_basic",
+      "icon": "phone",
+      "color_hint": "cyan"
+    },
+    {
+      "id": "apple",
+      "name": "苹果",
+      "candidate_landmarks": [
+        "桌子",
+        "茶几"
+      ],
+      "landmark": "桌子",
+      "position2d": {
+        "x": 720,
+        "y": 280
+      },
+      "position3d": {
+        "x": 2.4,
+        "y": 0.75,
+        "z": 2.4
+      },
+      "assetId": "apple_basic",
+      "icon": "apple",
+      "color_hint": "red"
+    },
+    {
+      "id": "charger",
+      "name": "充电器",
+      "candidate_landmarks": [
+        "床头柜",
+        "书桌"
+      ],
+      "landmark": "床头柜",
+      "position2d": {
+        "x": 270,
+        "y": 105
+      },
+      "position3d": {
+        "x": -2.15,
+        "y": 0.75,
+        "z": 0.45
+      },
+      "assetId": "charger_basic",
+      "icon": "charger",
+      "color_hint": "steel"
+    },
+    {
+      "id": "medicine_box",
+      "name": "药盒",
+      "candidate_landmarks": [
+        "床头柜"
+      ],
+      "landmark": "床头柜",
+      "position2d": {
+        "x": 270,
+        "y": 175
+      },
+      "position3d": {
+        "x": -2.15,
+        "y": 0.75,
+        "z": 1.15
+      },
+      "assetId": "box_basic",
+      "icon": "box",
+      "color_hint": "green"
+    },
+    {
+      "id": "watch",
+      "name": "手表",
+      "candidate_landmarks": [
+        "床头柜",
+        "书桌"
+      ],
+      "landmark": "床头柜",
+      "position2d": {
+        "x": 220,
+        "y": 175
+      },
+      "position3d": {
+        "x": -2.65,
+        "y": 0.75,
+        "z": 1.15
+      },
+      "assetId": "watch_basic",
+      "icon": "watch",
+      "color_hint": "yellow"
+    },
+    {
+      "id": "laptop",
+      "name": "笔记本",
+      "candidate_landmarks": [
+        "书桌"
+      ],
+      "landmark": "书桌",
+      "position2d": {
+        "x": 235,
+        "y": 260
+      },
+      "position3d": {
+        "x": -2.35,
+        "y": 0.75,
+        "z": 2.1
+      },
+      "assetId": "laptop_basic",
+      "icon": "laptop",
+      "color_hint": "stone"
+    },
+    {
+      "id": "glasses",
+      "name": "眼镜",
+      "candidate_landmarks": [
+        "书桌",
+        "床头柜"
+      ],
+      "landmark": "书桌",
+      "position2d": {
+        "x": 305,
+        "y": 310
+      },
+      "position3d": {
+        "x": -1.65,
+        "y": 0.75,
+        "z": 2.7
+      },
+      "assetId": "glasses_basic",
+      "icon": "glasses",
+      "color_hint": "cyan"
+    },
+    {
+      "id": "remote",
+      "name": "遥控器",
+      "candidate_landmarks": [
+        "茶几",
+        "电视柜",
+        "边几"
+      ],
+      "landmark": "茶几",
+      "position2d": {
+        "x": 620,
+        "y": 210
+      },
+      "position3d": {
+        "x": 1.15,
+        "y": 0.75,
+        "z": 1.6
+      },
+      "assetId": "remote_basic",
+      "icon": "remote",
+      "color_hint": "teal"
+    },
+    {
+      "id": "cup",
+      "name": "水杯",
+      "candidate_landmarks": [
+        "桌子",
+        "茶几"
+      ],
+      "landmark": "桌子",
+      "position2d": {
+        "x": 795,
+        "y": 275
+      },
+      "position3d": {
+        "x": 3.15,
+        "y": 0.75,
+        "z": 2.35
+      },
+      "assetId": "cup_basic",
+      "icon": "cup",
+      "color_hint": "blue"
+    },
+    {
+      "id": "book",
+      "name": "书",
+      "candidate_landmarks": [
+        "书架",
+        "桌子"
+      ],
+      "landmark": "书架",
+      "position2d": {
+        "x": 890,
+        "y": 148
+      },
+      "position3d": {
+        "x": 3.8,
+        "y": 0.75,
+        "z": 0.9
+      },
+      "assetId": "book_basic",
+      "icon": "book",
+      "color_hint": "purple"
+    },
+    {
+      "id": "keys",
+      "name": "钥匙",
+      "candidate_landmarks": [
+        "边几",
+        "桌子"
+      ],
+      "landmark": "边几",
+      "position2d": {
+        "x": 850,
+        "y": 110
+      },
+      "position3d": {
+        "x": 3.45,
+        "y": 0.75,
+        "z": 0.45
+      },
+      "assetId": "keys_basic",
+      "icon": "key",
+      "color_hint": "yellow"
+    },
+    {
+      "id": "tissue_box",
+      "name": "纸巾盒",
+      "candidate_landmarks": [
+        "茶几",
+        "桌子"
+      ],
+      "landmark": "茶几",
+      "position2d": {
+        "x": 680,
+        "y": 260
+      },
+      "position3d": {
+        "x": 1.85,
+        "y": 0.75,
+        "z": 2.1
+      },
+      "assetId": "tissue_basic",
+      "icon": "box",
+      "color_hint": "white"
+    },
+    {
+      "id": "earphones",
+      "name": "耳机",
+      "candidate_landmarks": [
+        "桌子",
+        "边几"
+      ],
+      "landmark": "桌子",
+      "position2d": {
+        "x": 780,
+        "y": 325
+      },
+      "position3d": {
+        "x": 3.0,
+        "y": 0.75,
+        "z": 2.95
+      },
+      "assetId": "earphones_basic",
+      "icon": "earphones",
+      "color_hint": "indigo"
+    }
+  ],
+  "persons": [
+    {
+      "id": "speaker_1",
+      "name": "当前说话人",
+      "position2d": {
+        "x": 490,
+        "y": 410
+      },
+      "position3d": {
+        "x": 0.3,
+        "y": 0.0,
+        "z": 3.2
+      },
+      "assetId": "person_basic",
+      "icon": "person",
+      "color_hint": "green"
+    }
+  ],
+  "robot": {
+    "id": "robot_1",
+    "name": "机器人",
+    "position2d": {
+      "x": 450,
+      "y": 420
+    },
+    "position3d": {
+      "x": -2.0,
+      "y": 0.0,
+      "z": 2.8
+    },
+    "assetId": "robot_basic",
+    "icon": "robot",
+    "color_hint": "teal"
+  }
+}
